@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AUKSION — velosipedlar katalogi va onlayn auksion vitrinası.">
+  <title>AUKSION — Velosipedlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AUKSION bosh sahifa"><span class="brand-mark">A</span><span>AUKSION<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links"><a href="#catalog" data-i18n="catalog">Katalog</a><a href="#about" data-i18n="about">Biz haqimizda</a></nav>
+    <div class="header-actions">
+      <label class="language-wrap" aria-label="Tilni tanlash">
+        <span class="globe">◎</span>
+        <select id="languageSelect"></select>
+      </label>
+      <button class="header-cta" id="topRegister" data-i18n="join">Ro‘yxatdan o‘tish</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">YANGI AVLOD VELOSIPEDLARI</span></div>
+        <h1 data-i18n="heroTitle">Harakatni his et.<br><em>Erkinlikni tanla.</em></h1>
+        <p data-i18n="heroText">Shaharda, tabiat qo‘ynida yoki kundalik yo‘lingizda — sizga mos velosiped shu yerda.</p>
+        <a class="hero-button" href="#catalog"><span data-i18n="explore">Katalogni ko‘rish</span><span>↗</span></a>
+        <div class="hero-meta"><div><strong>16</strong><span data-i18n="models">maxsus model</span></div><i></i><div><strong>20</strong><span data-i18n="languages">til mavjud</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Velosiped tasviri">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker">RIDE<br><b>MORE</b></div>
+        <img src="assets/bike-01.svg" alt="AUKSION velosiped modeli" class="hero-bike">
+        <div class="hero-caption"><span>01 / 16</span><b>FREEDOM SERIES</b></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow" data-i18n="curated">SIZ UCHUN TANLANDI</div><h2 data-i18n="catalogTitle">Velosipedlar <span>kolleksiyasi</span></h2></div>
+        <p data-i18n="catalogSub">O‘zingizga mos uslubni toping va keyingi sarguzashtga tayyorlaning.</p>
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills" role="group" aria-label="Katalog filtri">
+          <button class="filter active" data-filter="all" data-i18n="all">Barchasi</button>
+          <button class="filter" data-filter="city" data-i18n="city">Shahar</button>
+          <button class="filter" data-filter="mountain" data-i18n="mountain">Tog‘</button>
+          <button class="filter" data-filter="sport" data-i18n="sport">Sport</button>
+        </div>
+        <span class="result-count"><b id="resultCount">16</b> <span data-i18n="items">ta model</span></span>
+      </div>
+      <div class="bike-grid" id="bikeGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-symbol">A<span>.</span></div>
+      <div><div class="eyebrow" data-i18n="why">NEGA AUKSION?</div><h2 data-i18n="aboutTitle">Har bir yo‘l — yangi imkoniyat.</h2><p data-i18n="aboutText">AUKSION — sizning keyingi sayohatingiz uchun zamonaviy velosipedlar tanlovi. Modelni tanlang, ro‘yxatdan o‘ting va biz bilan bog‘laning.</p></div>
+      <a href="#catalog" class="about-link"><span data-i18n="chooseBike">Velosiped tanlash</span> ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>AUKSION<span class="brand-dot">.</span></span></a><span data-i18n="footer">© 2026 AUKSION. Barcha huquqlar himoyalangan.</span><a href="#catalog" data-i18n="backTop">Yuqoriga ↑</a></footer>
+
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">×</button>
+      <div class="modal-kicker" data-i18n="modalKicker">AUKSION JAMOASIGA QO‘SHILING</div>
+      <h2 id="modalTitle" data-i18n="modalTitle">Ro‘yxatdan o‘tish</h2>
+      <p class="modal-intro" data-i18n="modalIntro">Tanlangan velosiped bo‘yicha siz bilan bog‘lanishimiz uchun ma’lumotlaringizni kiriting.</p>
+      <form id="registerForm">
+        <input type="hidden" id="selectedBike" name="bike">
+        <label><span data-i18n="fullName">Ism-familiya</span><input required name="name" type="text" autocomplete="name" placeholder="Ismingiz"></label>
+        <label><span data-i18n="phone">Telefon raqam</span><input required name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+        <label><span data-i18n="email">Elektron pochta</span><input required name="email" type="email" autocomplete="email" placeholder="example@mail.com"></label>
+        <button class="submit-button" type="submit"><span data-i18n="submit">Yuborish</span><span>↗</span></button>
+        <p class="form-note" data-i18n="privacy">Ma’lumotlaringiz faqat murojaatingizga javob berish uchun ishlatiladi.</p>
+      </form>
+      <div class="success-state" id="successState" hidden><div class="success-icon">✓</div><h3 data-i18n="successTitle">So‘rovingiz qabul qilindi!</h3><p data-i18n="successText">Rahmat. Tez orada siz bilan bog‘lanamiz.</p><button class="submit-button" id="successClose" data-i18n="close">Yopish</button></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
